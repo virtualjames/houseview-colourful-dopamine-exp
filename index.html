@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HouseView — Explorable 3D Interior &amp; VR</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+        "@sparkjsdev/spark": "https://sparkjs.dev/releases/spark/2.4.0/spark.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-root"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <h2 id="loading-title">Loading 3D Interior...</h2>
+      <p id="loading-subtitle">Preparing Gaussian Splat scene &amp; WebXR</p>
+    </div>
+  </div>
+
+  <!-- Top HUD Bar -->
+  <header class="hud-top">
+    <div class="brand-group">
+      <span class="badge">3D INTERIOR</span>
+      <h1 id="scene-title">HouseView Tour</h1>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-fps" class="hud-btn" title="Toggle mouse-look without dragging (Shortcut: L)">
+        Mouse Look (L)
+      </button>
+      <button id="btn-fly" class="hud-btn" title="Switch between floor walk and free fly (Shortcut: F)">
+        Walk Mode
+      </button>
+      <button id="btn-reset" class="hud-btn" title="Reset camera to start viewpoint (Shortcut: R)">
+        Reset View
+      </button>
+      <button id="btn-help" class="hud-btn icon-btn" title="Controls help">?</button>
+    </div>
+  </header>
+
+  <!-- Crosshair shown during Pointer Lock FPS look -->
+  <div id="crosshair" class="hidden"></div>
+
+  <!-- Help Modal / Toast -->
+  <aside id="controls-panel" class="controls-panel">
+    <div class="controls-header">
+      <strong>Controls</strong>
+      <button id="btn-close-help" class="close-x" aria-label="Close">&times;</button>
+    </div>
+    <ul>
+      <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>Arrows</kbd> — Move / Walk (<kbd>Shift</kbd> faster)</li>
+      <li><strong>Drag Mouse</strong> or press <kbd>L</kbd> — Look around 360&deg;</li>
+      <li><strong>Click Floor</strong> — Smoothly warp to location</li>
+      <li><kbd>Q</kbd> / <kbd>E</kbd> — Adjust height (in Free Fly)</li>
+      <li><strong>VR Headset</strong> — Click <em>Enter VR</em> (Left stick move, Right stick snap-turn, Trigger to warp)</li>
+    </ul>
+  </aside>
+
+  <!-- Bottom Room & Waypoint Switcher -->
+  <footer id="nav-dock" class="nav-dock hidden">
+    <div id="room-tabs" class="room-tabs"></div>
+    <div id="waypoint-pills" class="waypoint-pills"></div>
+  </footer>
+
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>
